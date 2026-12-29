@@ -8,7 +8,12 @@
   };
 
   nixpkgs = {
-    config.allowUnfree = true;
+    config = {
+      allowUnfree = true;
+      problems.handlers = {
+        "gtk+".broken = "warn";
+      };
+    };
     hostPlatform = lib.mkDefault "x86_64-linux";
   };
 }
